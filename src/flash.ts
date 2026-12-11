@@ -77,6 +77,13 @@ export function clampFlashes(flashes: number, windowMs: number): number {
   return Math.min(flashes, max);
 }
 
+/** True on the inclusive boundary: flashes * 1000 === 3 * windowMs. Nothing is animated. */
+export function isExactLimit(flashes: number, windowMs: number): boolean {
+  const row = flashAllowed(flashes, windowMs);
+  if (!row.allowed && row.reason !== "more than 3 flashes per second") return false;
+  return flashes * 1000 === 3 * windowMs;
+}
+
 export const SAMPLE_FLASHES = [
   { id: "safe3", label: "3 / 1000ms", flashes: 3, windowMs: 1000 },
   { id: "unsafe4", label: "4 / 1000ms", flashes: 4, windowMs: 1000 },
